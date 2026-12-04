@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_service_request_user,service.request user,model_service_request,group_service_user,1,1,1,0
+access_service_request_manager,service.request manager,model_service_request,group_service_manager,1,1,1,1
+access_service_request_line_user,service.request.line user,model_service_request_line,group_service_user,1,1,1,1
+access_service_request_line_manager,service.request.line manager,model_service_request_line,group_service_manager,1,1,1,1
+access_assign_wizard_user,service.request.assign.wizard user,model_service_request_assign_wizard,group_service_user,1,1,1,1
+access_assign_wizard_manager,service.request.assign.wizard manager,model_service_request_assign_wizard,group_service_manager,1,1,1,1
+access_hm_equipment_user,hm.equipment user,model_hm_equipment,group_service_user,1,0,0,0
+access_hm_equipment_manager,hm.equipment manager,model_hm_equipment,group_service_manager,1,1,1,1
+access_hm_report_wizard_user,hm.report.wizard user,model_hm_report_wizard,group_service_user,1,1,1,0
+access_hm_report_wizard_manager,hm.report.wizard manager,model_hm_report_wizard,group_service_manager,1,1,1,0

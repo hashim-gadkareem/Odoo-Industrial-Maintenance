@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- جهات الطلب: أقسام المصنع -->
+    <record id="demo_partner_1" model="res.partner">
+        <field name="name">قسم الإنتاج</field>
+        <field name="phone">+966112345678</field>
+        <field name="email">production@example.com</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_partner_2" model="res.partner">
+        <field name="name">قسم التعبئة والتغليف</field>
+        <field name="phone">+966118765432</field>
+        <field name="email">packaging@example.com</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_partner_3" model="res.partner">
+        <field name="name">إدارة المستودعات والمخازن</field>
+        <field name="phone">+966110011223</field>
+        <field name="is_company" eval="True"/>
+    </record>
+
+    <!-- المعدات الصناعية -->
+    <record id="demo_eq_1" model="hm.equipment">
+        <field name="name">خط إنتاج العصائر رقم ١</field>
+        <field name="category">production</field>
+        <field name="manufacturer">Tetra Pak</field>
+        <field name="machine_model">A3/Flex</field>
+        <field name="serial_no">TP-2019-8841</field>
+        <field name="location">صالة الإنتاج أ</field>
+        <field name="state">in_maintenance</field>
+    </record>
+    <record id="demo_eq_2" model="hm.equipment">
+        <field name="name">ضاغط هواء رئيسي</field>
+        <field name="category">utility</field>
+        <field name="manufacturer">Atlas Copco</field>
+        <field name="machine_model">GA 37</field>
+        <field name="serial_no">AC-2021-3310</field>
+        <field name="location">غرفة المرافق</field>
+        <field name="state">working</field>
+    </record>
+    <record id="demo_eq_3" model="hm.equipment">
+        <field name="name">آلة تعبئة وتغليف</field>
+        <field name="category">packaging</field>
+        <field name="manufacturer">Bosch Packaging</field>
+        <field name="machine_model">SVE 2520</field>
+        <field name="serial_no">BP-2020-5527</field>
+        <field name="location">صالة التعبئة</field>
+        <field name="state">working</field>
+    </record>
+    <record id="demo_eq_4" model="hm.equipment">
+        <field name="name">مولد كهرباء احتياطي</field>
+        <field name="category">utility</field>
+        <field name="manufacturer">Caterpillar</field>
+        <field name="machine_model">DE250</field>
+        <field name="serial_no">CAT-2018-2094</field>
+        <field name="location">ساحة الخدمات</field>
+        <field name="state">stopped</field>
+    </record>
+
+    <!-- طلبات صيانة بحالات وأنواع مختلفة -->
+    <record id="demo_req_1" model="service.request">
+        <field name="partner_id" ref="demo_partner_1"/>
+        <field name="request_type">corrective</field>
+        <field name="equipment_id" ref="demo_eq_1"/>
+        <field name="description">توقف مفاجئ لخط الإنتاج: تمزق السير الناقل وارتفاع حرارة محرك الدفع.</field>
+        <field name="priority">3</field>
+        <field name="state">in_progress</field>
+        <field name="technician_id" ref="base.user_admin"/>
+        <field name="failure_datetime" eval="(datetime.now() - timedelta(hours=26)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="date_deadline" eval="(datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="labor_cost">450.0</field>
+    </record>
+    <record id="demo_line_1" model="service.request.line">
+        <field name="request_id" ref="demo_req_1"/>
+        <field name="name">سير ناقل مطاطي (متر)</field>
+        <field name="qty">4</field>
+        <field name="unit_price">150.0</field>
+    </record>
+    <record id="demo_line_2" model="service.request.line">
+        <field name="request_id" ref="demo_req_1"/>
+        <field name="name">حساس حرارة PT100</field>
+        <field name="qty">1</field>
+        <field name="unit_price">230.0</field>
+    </record>
+
+    <record id="demo_req_2" model="service.request">
+        <field name="partner_id" ref="demo_partner_2"/>
+        <field name="request_type">preventive</field>
+        <field name="equipment_id" ref="demo_eq_3"/>
+        <field name="description">صيانة وقائية مجدولة: تنظيف ومعايرة حساسات الوزن وفحص وحدة اللحام الحراري.</field>
+        <field name="priority">1</field>
+        <field name="state">confirmed</field>
+        <field name="date_deadline" eval="(datetime.now() + timedelta(days=4)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="labor_cost">300.0</field>
+    </record>
+
+    <record id="demo_req_3" model="service.request">
+        <field name="partner_id" ref="demo_partner_1"/>
+        <field name="request_type">corrective</field>
+        <field name="equipment_id" ref="demo_eq_2"/>
+        <field name="description">انخفاض ضغط الهواء المضغوط وتسرب زيت من وحدة الفصل — تم الاستبدال والاختبار.</field>
+        <field name="priority">2</field>
+        <field name="state">done</field>
+        <field name="technician_id" ref="base.user_admin"/>
+        <field name="failure_datetime" eval="(datetime.now() - timedelta(days=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="date_done" eval="(datetime.now() - timedelta(days=3) + timedelta(hours=30)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="labor_cost">350.0</field>
+        <field name="rating">5</field>
+    </record>
+    <record id="demo_line_3" model="service.request.line">
+        <field name="request_id" ref="demo_req_3"/>
+        <field name="name">فلتر زيت ضاغط</field>
+        <field name="qty">2</field>
+        <field name="unit_price">95.0</field>
+    </record>
+
+    <record id="demo_req_4" model="service.request">
+        <field name="partner_id" ref="demo_partner_3"/>
+        <field name="request_type">preventive</field>
+        <field name="equipment_id" ref="demo_eq_4"/>
+        <field name="description">صيانة وقائية للمولد الاحتياطي: تغيير الزيت والفلاتر واختبار التشغيل على الحمل.</field>
+        <field name="priority">0</field>
+        <field name="state">draft</field>
+    </record>
+
+</odoo>

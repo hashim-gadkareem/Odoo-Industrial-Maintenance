@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="paperformat_work_order" model="report.paperformat">
+        <field name="name">أمر عمل A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">25</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_work_order" model="ir.actions.report">
+        <field name="name">أمر عمل</field>
+        <field name="model">service.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hm_industrial_maintenance.report_work_order</field>
+        <field name="report_file">hm_industrial_maintenance.report_work_order</field>
+        <field name="paperformat_id" ref="paperformat_work_order"/>
+        <field name="binding_model_id" ref="model_service_request"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'أمر عمل - %s' % (object.name)</field>
+    </record>
+
+    <template id="report_work_order">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">أمر عمل صيانة معدات</h2>
+                        <table class="table table-sm table-bordered mt-3">
+                            <tr>
+                                <th style="width:20%">رقم الطلب</th>
+                                <td style="width:30%"><span t-field="o.name"/></td>
+                                <th style="width:20%">تاريخ الطلب</th>
+                                <td style="width:30%"><span t-field="o.date_request"/></td>
+                            </tr>
+                            <tr>
+                                <th>جهة الطلب</th>
+                                <td><span t-field="o.partner_id"/></td>
+                                <th>هاتف جهة الطلب</th>
+                                <td><span t-field="o.partner_phone"/></td>
+                            </tr>
+                            <tr>
+                                <th>نوع الصيانة</th>
+                                <td><span t-field="o.request_type"/></td>
+                                <th>المعدة</th>
+                                <td><span t-field="o.equipment_id"/></td>
+                            </tr>
+                            <tr>
+                                <th>الفني المسؤول</th>
+                                <td><span t-field="o.technician_id"/></td>
+                                <th>الموعد المستهدف</th>
+                                <td><span t-field="o.date_deadline"/></td>
+                            </tr>
+                            <tr>
+                                <th>وقت حدوث العطل</th>
+                                <td><span t-field="o.failure_datetime"/></td>
+                                <th>زمن التوقف (ساعة)</th>
+                                <td><span t-field="o.downtime_hours"/></td>
+                            </tr>
+                            <tr>
+                                <th>الحالة</th>
+                                <td><span t-field="o.state"/></td>
+                                <th>الأولوية</th>
+                                <td><span t-field="o.priority"/></td>
+                            </tr>
+                        </table>
+
+                        <h4 class="mt-4">وصف المشكلة / الخدمة المطلوبة</h4>
+                        <p><span t-field="o.description"/></p>
+
+                        <h4 class="mt-4">قطع الغيار المستخدمة</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>القطعة</th>
+                                    <th class="text-center">الكمية</th>
+                                    <th class="text-end">سعر الوحدة</th>
+                                    <th class="text-end">الإجمالي</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td><span t-field="line.name"/></td>
+                                    <td class="text-center"><span t-field="line.qty"/></td>
+                                    <td class="text-end"><span t-field="line.unit_price"/></td>
+                                    <td class="text-end"><span t-field="line.subtotal"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row justify-content-end">
+                            <div class="col-5">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td>إجمالي قطع الغيار</td>
+                                        <td class="text-end"><span t-field="o.parts_total"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>تكلفة العمالة</td>
+                                        <td class="text-end"><span t-field="o.labor_cost"/></td>
+                                    </tr>
+                                    <tr class="fw-bold">
+                                        <td>التكلفة الإجمالية</td>
+                                        <td class="text-end"><span t-field="o.total_cost"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <p>توقيع الفني</p>
+                                <p class="mt-5">................................</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>توقيع جهة الطلب بالاستلام</p>
+                                <p class="mt-5">................................</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_service_root"
+              name="صيانة المعدات"
+              groups="group_service_user"
+              sequence="90"/>
+    <menuitem id="menu_service_request"
+              name="طلبات الصيانة"
+              parent="menu_service_root"
+              action="action_service_request"
+              sequence="10"/>
+    <menuitem id="menu_hm_equipment"
+              name="المعدات"
+              parent="menu_service_root"
+              action="action_hm_equipment"
+              sequence="20"/>
+    <menuitem id="menu_hm_reports"
+              name="التقارير"
+              parent="menu_service_root"
+              sequence="30"/>
+    <menuitem id="menu_hm_report_xlsx"
+              name="تقرير الصيانة Excel"
+              parent="menu_hm_reports"
+              action="action_hm_report_wizard"
+              sequence="10"/>
+</odoo>

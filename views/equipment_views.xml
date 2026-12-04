@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ======================= Tree ======================= -->
+    <record id="view_hm_equipment_tree" model="ir.ui.view">
+        <field name="name">hm.equipment.tree</field>
+        <field name="model">hm.equipment</field>
+        <field name="arch" type="xml">
+            <tree string="المعدات الصناعية"
+                  decoration-success="state == 'working'"
+                  decoration-warning="state == 'in_maintenance'"
+                  decoration-danger="state == 'stopped'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="location"/>
+                <field name="manufacturer"/>
+                <field name="machine_model"/>
+                <field name="open_request_count"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'working'"
+                       decoration-warning="state == 'in_maintenance'"
+                       decoration-danger="state == 'stopped'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ======================= Form ======================= -->
+    <record id="view_hm_equipment_form" model="ir.ui.view">
+        <field name="name">hm.equipment.form</field>
+        <field name="model">hm.equipment</field>
+        <field name="arch" type="xml">
+            <form string="معدة صناعية">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_requests" type="object"
+                                class="oe_stat_button" icon="fa-wrench">
+                            <field name="request_count" widget="statinfo"
+                                   string="طلبات الصيانة"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" readonly="1"/>
+                            <field name="category"/>
+                            <field name="location"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="manufacturer"/>
+                            <field name="machine_model"/>
+                            <field name="serial_no"/>
+                            <field name="purchase_date"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ======================= Search ======================= -->
+    <record id="view_hm_equipment_search" model="ir.ui.view">
+        <field name="name">hm.equipment.search</field>
+        <field name="model">hm.equipment</field>
+        <field name="arch" type="xml">
+            <search string="بحث المعدات">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="location"/>
+                <filter name="filter_working" string="تعمل"
+                        domain="[('state', '=', 'working')]"/>
+                <filter name="filter_stopped" string="متوقفة"
+                        domain="[('state', '=', 'stopped')]"/>
+                <group expand="0" string="تجميع حسب">
+                    <filter name="group_category" string="التصنيف"
+                            context="{'group_by': 'category'}"/>
+                    <filter name="group_location" string="الموقع"
+                            context="{'group_by': 'location'}"/>
+                    <filter name="group_state" string="الحالة"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ======================= Action ======================= -->
+    <record id="action_hm_equipment" model="ir.actions.act_window">
+        <field name="name">المعدات</field>
+        <field name="res_model">hm.equipment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_hm_equipment_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">سجّل أول معدة</p>
+            <p>سجل معدات وآلات المصنع وتابع حالتها وطلبات صيانتها.</p>
+        </field>
+    </record>
+
+</odoo>

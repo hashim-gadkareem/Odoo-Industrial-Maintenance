@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_service_user" model="res.groups">
+        <field name="name">صيانة المعدات / مستخدم</field>
+        <field name="category_id" ref="base.module_category_services"/>
+    </record>
+
+    <record id="group_service_manager" model="res.groups">
+        <field name="name">صيانة المعدات / مدير</field>
+        <field name="category_id" ref="base.module_category_services"/>
+        <field name="implied_ids" eval="[(4, ref('group_service_user'))]"/>
+    </record>
+
+    <!-- المدير يرى كل الطلبات -->
+    <record id="rule_service_request_manager_all" model="ir.rule">
+        <field name="name">طلبات الصيانة: المدير يرى الكل</field>
+        <field name="model_id" ref="model_service_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_service_manager'))]"/>
+    </record>
+
+    <!-- المستخدم يرى طلباته: المسندة إليه أو غير المسندة أو التي أنشأها -->
+    <record id="rule_service_request_user_own" model="ir.rule">
+        <field name="name">طلبات الصيانة: المستخدم يرى طلباته</field>
+        <field name="model_id" ref="model_service_request"/>
+        <field name="domain_force">['|', '|', ('technician_id', '=', user.id), ('technician_id', '=', False), ('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_service_user'))]"/>
+    </record>
+</odoo>
